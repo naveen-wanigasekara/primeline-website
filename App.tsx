@@ -302,22 +302,29 @@ const App: React.FC = () => {
 
       window.open(whatsappUrl, "_blank");
 
-      // Note: We don't reset all form fields immediately if there was an itinerary
-      // so the user can see what they sent if the tab redirect fails
-      if (!generatedItinerary) {
-        setFormData({
-          name: "",
-          phone: "",
-          pickup: "",
-          destination: "",
-          date: "",
-          vehicleType: "car",
-          passengers: "1",
-          message: "",
-        });
-      }
-      setTimeout(() => setSubmitted(false), 24000);
+      /// Note: Form reset moved to handleReset function for explicit control
+      setTimeout(() => setSubmitted(false), 600000); // Reset after 10 minutes
     }, 1200);
+  };
+
+  const handleReset = () => {
+    setSubmitted(false);
+    setGeneratedItinerary("");
+    setFormData({
+      name: "",
+      phone: "",
+      pickup: "",
+      destination: "",
+      date: "",
+      vehicleType: "car",
+      passengers: "1",
+      message: "",
+    });
+    setItineraryInput({
+      days: "7",
+      start: "Colombo",
+      interests: [],
+    });
   };
 
   const useItineraryInBooking = () => {
@@ -1095,10 +1102,10 @@ const App: React.FC = () => {
                     </p>
                   </div>
                   <button
-                    onClick={() => setSubmitted(false)}
+                    onClick={handleReset}
                     className="px-8 py-3 border-2 border-amber-500 text-amber-500 font-black rounded-xl hover:bg-amber-500 hover:text-slate-900 transition-all uppercase tracking-widest text-sm"
                   >
-                    New Booking
+                    New Booking!
                   </button>
                 </div>
               ) : (
